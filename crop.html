@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{background:#f4f8f4;}
+
+/* LOGIN */
+.login-container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(to right,#e8f5e9,#f1f8e9);
+}
+
+.login-box{
+background:white;
+padding:30px;
+border-radius:12px;
+width:320px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+input, select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* DASHBOARD */
+.dashboard{display:none;}
+
+.sidebar{
+width:220px;
+background:#1b5e20;
+height:100vh;
+color:white;
+position:fixed;
+padding:20px;
+}
+
+.sidebar li{
+list-style:none;
+padding:12px;
+margin:8px 0;
+background:#2e7d32;
+border-radius:8px;
+cursor:pointer;
+}
+
+.main{
+margin-left:240px;
+padding:20px;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+flex:1;
+min-width:220px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* CHAT */
+.chatbox{
+display:none;
+position:fixed;
+bottom:90px;
+right:20px;
+background:white;
+padding:10px;
+width:250px;
+border-radius:10px;
+}
+
+.chatbot{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#2e7d32;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="loginPage">
+<div class="login-box">
+<h2>🌿 AgroSmart</h2>
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+<div class="sidebar">
+<ul>
+<li onclick="showSection('dashboardSec')">Dashboard</li>
+<li onclick="showSection('cropSec')">Crop AI</li>
+<li onclick="showSection('marketSec')">Market</li>
+<li onclick="showSection('alertSec')">Alerts</li>
+</ul>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboardSec">
+
+<h2>🌦 Weekly Weather</h2>
+<div class="cards">
+<div class="card">Mon: 30°C ☀️</div>
+<div class="card">Tue: 29°C ☁️</div>
+<div class="card">Wed: 28°C 🌧</div>
+<div class="card">Thu: 31°C ☀️</div>
+<div class="card">Fri: 27°C 🌧</div>
+<div class="card">Sat: 30°C ☀️</div>
+<div class="card">Sun: 29°C ☁️</div>
+</div>
+
+
+</div>
+
+<!-- CROP -->
+<div id="cropSec" style="display:none;">
+<h2>🌱 Crop Recommendation</h2>
+
+<div class="card">
+
+<select id="soil" onchange="showSoilProfile()">
+<option>Select Soil</option>
+<option>Black</option>
+<option>Clay</option>
+<option>Red</option>
+<option>Loamy</option>
+</select>
+
+<select id="season">
+<option>Select Season</option>
+<option>Kharif</option>
+<option>Rabi</option>
+<option>Zaid</option>
+</select>
+
+<button onclick="recommend()">Get Suggestion</button>
+<h3 id="result"></h3>
+
+</div>
+
+<!-- SOIL PROFILE (NEW) -->
+<div id="soilProfile" class="card" style="display:none;">
+<h3>🧪 Soil Profile</h3>
+<p id="nitrogenVal"></p>
+<p id="phosphorusVal"></p>
+<p id="potassiumVal"></p>
+<p id="phVal"></p>
+</div>
+
+</div>
+
+<!-- MARKET -->
+<div id="marketSec" style="display:none;">
+<h2>📊 Market + Demand</h2>
+
+<div class="cards">
+<div class="card"><h3>Rice</h3><p>₹2100</p></div>
+<div class="card"><h3>Wheat</h3><p>₹1800</p></div>
+<div class="card"><h3>Maize</h3><p>₹1600</p></div>
+</div>
+
+<h3>Local Demand</h3>
+
+<div class="card">
+<p>Rice</p>
+<div style="background:#ccc;height:10px;">
+<div style="width:80%;background:green;height:10px;"></div>
+</div>
+
+<p>Wheat</p>
+<div style="background:#ccc;height:10px;">
+<div style="width:60%;background:orange;height:10px;"></div>
+</div>
+
+<p>Maize</p>
+<div style="background:#ccc;height:10px;">
+<div style="width:40%;background:red;height:10px;"></div>
+</div>
+</div>
+</div>
+
+<!-- ALERT -->
+<div id="alertSec" style="display:none;">
+<h2>🔔 Alerts</h2>
+<div class="card">⚠ Rain expected tomorrow</div>
+<div class="card">💧 Soil moisture low</div>
+</div>
+
+</div>
+</div>
+
+<!-- CHAT -->
+<div class="chatbox" id="chatbox">
+<input type="text" id="userInput" placeholder="Ask something...">
+<button onclick="reply()">Send</button>
+<p id="chatResponse"></p>
+</div>
+
+<div class="chatbot" onclick="toggleChat()">💬</div>
+
+<script>
+
+// LOGIN
+function login(){
+let phone = document.getElementById("phone").value.trim();
+let pass = document.getElementById("password").value.trim();
+
+if(phone.length !== 10 || isNaN(phone)){
+alert("Enter valid phone number");
+return;
+}
+if(pass === ""){
+alert("Enter password");
+return;
+}
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+}
+
+// NAVIGATION
+function showSection(id){
+let sections=["dashboardSec","cropSec","marketSec","alertSec"];
+sections.forEach(sec => document.getElementById(sec).style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+// CROP AI
+function recommend(){
+let soil = document.getElementById("soil").value;
+let season = document.getElementById("season").value;
+
+let crop="Rice";
+
+if(soil==="Black" && season==="Kharif") crop="Cotton";
+else if(soil==="Clay" && season==="Rabi") crop="Wheat";
+else if(soil==="Red" && season==="Zaid") crop="Maize";
+else if(soil==="Loamy"){
+if(season==="Kharif") crop="Rice";
+else if(season==="Rabi") crop="Wheat";
+else crop="Vegetables";
+}
+
+document.getElementById("result").innerText="🌾 " + crop;
+}
+
+// 🌱 SOIL PROFILE FUNCTION
+function showSoilProfile(){
+
+let soil = document.getElementById("soil").value;
+let box = document.getElementById("soilProfile");
+
+let n="",p="",k="",ph="";
+
+if(soil==="Black"){
+n="Nitrogen: Medium (50%)";
+p="Phosphorus: Low (30%)";
+k="Potassium: High (70%)";
+ph="pH: 6.5 - 7.5";
+}
+else if(soil==="Clay"){
+n="Nitrogen: High (60%)";
+p="Phosphorus: Medium (40%)";
+k="Potassium: Medium (50%)";
+ph="pH: 7.0 - 8.0";
+}
+else if(soil==="Red"){
+n="Nitrogen: Low (30%)";
+p="Phosphorus: Low (25%)";
+k="Potassium: Medium (45%)";
+ph="pH: 5.5 - 6.5";
+}
+else if(soil==="Loamy"){
+n="Nitrogen: Balanced (55%)";
+p="Phosphorus: Balanced (50%)";
+k="Potassium: Balanced (60%)";
+ph="pH: 6.0 - 7.0";
+}
+else{
+box.style.display="none";
+return;
+}
+
+box.style.display="block";
+
+document.getElementById("nitrogenVal").innerText=n;
+document.getElementById("phosphorusVal").innerText=p;
+document.getElementById("potassiumVal").innerText=k;
+document.getElementById("phVal").innerText=ph;
+}
+
+// CHATBOT
+function toggleChat(){
+let box=document.getElementById("chatbox");
+box.style.display = box.style.display==="none"?"block":"none";
+}
+
+function reply(){
+let input=document.getElementById("userInput").value.toLowerCase();
+let res="I will help you";
+
+if(input.includes("crop")) res="Try wheat or rice";
+if(input.includes("weather")) res="Weather looks moderate";
+
+document.getElementById("chatResponse").innerText=res;
+}
+
+</script>
+
+</body>
+</html>
